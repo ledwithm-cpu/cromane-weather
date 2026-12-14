@@ -22,6 +22,7 @@ export type Database = {
           location_id: string
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmed?: boolean
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           sauna_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           country?: string | null
@@ -99,6 +101,7 @@ export type Database = {
           run_id: string
           step_no: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -147,6 +150,7 @@ export type Database = {
           summary: Json | null
           web_searches: number
         }
+        ComputedFields: never
         Insert: {
           agent?: string
           error?: string | null
@@ -192,6 +196,7 @@ export type Database = {
           sauna_name: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -218,6 +223,7 @@ export type Database = {
           priority_index: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -241,6 +247,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -265,6 +272,7 @@ export type Database = {
           lon: number | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -298,6 +306,7 @@ export type Database = {
           lon: number
           time_ns: number
         }
+        ComputedFields: never
         Insert: {
           alert_level: number
           bearing_compass: string
@@ -338,6 +347,7 @@ export type Database = {
           used_llm: boolean
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           confidence?: number | null
@@ -398,6 +408,7 @@ export type Database = {
           status: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           confidence: number
           created_at?: string
@@ -456,6 +467,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           converted_to_full_account?: boolean
           county?: string | null
@@ -485,6 +497,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           county?: string | null
           created_at?: string
@@ -516,6 +529,7 @@ export type Database = {
           notification_type: string
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_level?: number
           details?: Json | null
@@ -540,6 +554,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -570,6 +585,7 @@ export type Database = {
           sauna_name: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "listing_update_proposals_location_id_fkey"
@@ -583,7 +599,7 @@ export type Database = {
     }
     Functions: {
       admin_sauna_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bucket_list_saves: number
           clicks_30d: number
@@ -598,7 +614,7 @@ export type Database = {
           pending_proposals: number
         }[]
       }
-      admin_site_totals: { Args: never; Returns: Json }
+      admin_site_totals: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
