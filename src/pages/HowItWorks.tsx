@@ -39,7 +39,7 @@ const HowItWorks = () => {
         {/* Philosophy */}
         <m.section {...section(0.1)} className="pb-8">
           <p className="text-sm text-muted-foreground leading-relaxed">
-            We pull from named public sources · the Marine Institute, Met Éireann, Open-Meteo and Blitzortung · and tell you where each number comes from. Always use your own judgement at the water&apos;s edge.
+            We pull from named public sources · the Marine Institute, Met Éireann and Open-Meteo · and tell you where each number comes from. Always use your own judgement at the water&apos;s edge.
           </p>
         </m.section>
 
@@ -115,42 +115,6 @@ const HowItWorks = () => {
             </div>
           </m.section>
 
-          {/* Lightning */}
-          <m.section {...section(0.3)} className="space-y-3">
-            <div className="border-t border-border/30 pt-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                Safety First
-              </p>
-            </div>
-            <h2 className="text-base font-normal text-foreground">
-              Lightning Watch
-            </h2>
-            <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
-              <p><strong className="text-foreground font-normal">Live lightning sensors:</strong> We watch the Blitzortung network for strikes within 20km of the sauna.</p>
-              <p><strong className="text-foreground font-normal">Storm cells:</strong> We also check Open-Meteo rain data on a grid up to 100km out for heavy storm cells.</p>
-              <p><strong className="text-foreground font-normal">Checks every 30 seconds:</strong> While the page is open. If lightning is within 10km, or there&apos;s an active Met Éireann warning, the sauna page switches to a warning colour scheme.</p>
-              <p><strong className="text-foreground font-normal">An aid, not a safety service:</strong> If you hear thunder, get out of the water.</p>
-            </div>
-          </m.section>
-
-          {/* Lightning alerts (opt-in push) */}
-          <m.section {...section(0.33)} className="space-y-3">
-            <div className="border-t border-border/30 pt-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                Lightning Alerts
-              </p>
-            </div>
-            <h2 className="text-base font-normal text-foreground">
-              Opt In, Sauna by Sauna
-            </h2>
-            <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
-              <p><strong className="text-foreground font-normal">Your choice:</strong> Turn on &quot;Lightning alerts for this sauna&quot; on any sauna page. You only hear about the saunas you pick.</p>
-              <p><strong className="text-foreground font-normal">What triggers one:</strong> Lightning within 20km, 10km or 5km, or a storm cell approaching within about an hour.</p>
-              <p><strong className="text-foreground font-normal">Checked every 5 minutes:</strong> Even when the site is closed.</p>
-              <p><strong className="text-foreground font-normal">An aid, not a safety service:</strong> Alerts can be late or missed · always use your own judgement.</p>
-            </div>
-          </m.section>
-
           {/* Warnings & Marine */}
           <m.section {...section(0.35)} className="space-y-3">
             <div className="border-t border-border/30 pt-6">
@@ -165,6 +129,7 @@ const HowItWorks = () => {
               <p><strong className="text-foreground font-normal">Only what matters to you:</strong> Saunas in the Republic get Met Éireann weather warnings, and Northern Ireland saunas get Met Office warnings · both filtered to your sauna&apos;s county where the warning names areas, not a list of things happening 200km away.</p>
               <p><strong className="text-foreground font-normal">Not yet in Great Britain:</strong> Saunas in Scotland, Wales and England don&apos;t get warnings yet.</p>
               <p><strong className="text-foreground font-normal">Sea conditions too:</strong> For the Republic, Met Éireann marine warnings (gale and small craft) so you know what you&apos;re dealing with before you get in the water.</p>
+              <p><strong className="text-foreground font-normal">An aid, not a safety service:</strong> If you hear thunder, get out of the water.</p>
             </div>
           </m.section>
 

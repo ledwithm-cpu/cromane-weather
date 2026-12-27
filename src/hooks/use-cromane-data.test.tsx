@@ -9,7 +9,6 @@ import {
   mockTidesResponse,
   mockWarningsResponse,
   mockMarineResponse,
-  mockLightningWithStrikes,
 } from '@/tests/setup/mockData';
 
 // ─── Module mocks (must come before importing the hooks under test) ───
@@ -25,11 +24,6 @@ vi.mock('@/lib/offline-cache', () => ({
   cacheSet: vi.fn(),
 }));
 
-// Mock Debug Mode (used by useLightning)
-vi.mock('@/hooks/use-debug-mode', () => ({
-  useDebugMode: () => ({ isDebugMode: false, toggle: vi.fn() }),
-}));
-
 // Mock the Supabase client — these hooks call supabase.functions.invoke(), not fetch
 const invokeMock = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
@@ -41,7 +35,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 // Now import the hooks (after the mocks are registered)
-import { useWeather, useTides, useLightning, useWarnings } from './use-cromane-data';
+import { useWeather, useTides, useWarnings } from './use-cromane-data';
 
 // ─── Helpers ───
 function createWrapper() {
@@ -107,29 +101,6 @@ describe('useTides', () => {
         station: mockLocation.tideStation,
         offsetMinutes: mockLocation.tideOffsetMinutes,
         chartDatumOffset: mockLocation.chartDatumOffset,
-      },
-    });
-  });
-});
-
-describe('useLightning', () => {
-  it('starts fetching then resolves with strike data', async () => {
-    invokeMock.mockResolvedValueOnce({ data: mockLightningWithStrikes, error: null });
-
-    const { result } = renderHook(() => useLightning(), { wrapper: createWrapper() });
-
-    expect(result.current.isFetching).toBe(true);
-
-    await waitFor(() => expect(result.current.isFetching).toBe(false));
-
-    expect(result.current.data).toEqual(mockLightningWithStrikes);
-    expect(result.current.data?.alert_level).toBe(3);
-    expect(result.current.data?.closest_strike?.distance_km).toBe(2.1);
-    expect(invokeMock).toHaveBeenCalledWith('get-lightning', {
-      body: {
-        lat: mockLocation.lat,
-        lon: mockLocation.lon,
-        name: mockLocation.name,
       },
     });
   });

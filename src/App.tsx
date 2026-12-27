@@ -1,12 +1,10 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { useAnalytics } from "@/hooks/use-analytics";
-import { toast } from "sonner";
-import { onForegroundMessage } from "@/lib/firebase-messaging";
 import { LocationContext, useLocationState } from "@/features/location/hooks/use-location";
 import { AuthProvider } from "@/hooks/use-auth";
 import AuthModal from "@/components/auth/AuthModal";
@@ -64,20 +62,6 @@ const AnalyticsRoutes = () => {
 
 const App = () => {
   const locationState = useLocationState();
-
-  useEffect(() => {
-    let unsubscribeForeground: (() => void) | undefined;
-
-    onForegroundMessage(({ title, body }) => {
-      toast(title, { description: body, duration: 8000 });
-    }).then(unsubscribe => {
-      unsubscribeForeground = unsubscribe;
-    });
-
-    return () => {
-      unsubscribeForeground?.();
-    };
-  }, []);
 
   return (
     <ErrorBoundary>

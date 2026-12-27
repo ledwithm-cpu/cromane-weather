@@ -15,7 +15,6 @@ import {
 const useWeatherMock = vi.fn();
 const useTidesMock = vi.fn();
 const useWarningsMock = vi.fn();
-const useLightningMock = vi.fn();
 const usePollenMock = vi.fn();
 const useRefreshAllMock = vi.fn(() => vi.fn());
 
@@ -23,7 +22,6 @@ vi.mock('@/hooks/use-cromane-data', () => ({
   useWeather: () => useWeatherMock(),
   useTides: () => useTidesMock(),
   useWarnings: () => useWarningsMock(),
-  useLightning: () => useLightningMock(),
   useRefreshAll: () => useRefreshAllMock(),
 }));
 
@@ -36,12 +34,9 @@ vi.mock('@/features/location/hooks/use-location', () => ({
 }));
 
 // Heavy children — replace with simple test stubs so we don't pull in
-// charts, swipers, or the lightning card's timer machinery.
+// charts or swipers.
 vi.mock('@/features/weather/components/ForecastSwiper', () => ({
   default: () => <div data-testid="forecast-swiper" />,
-}));
-vi.mock('@/features/lightning/components/LightningCard', () => ({
-  default: () => <div data-testid="lightning-card" />,
 }));
 vi.mock('@/components/PullToRefresh', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -73,7 +68,6 @@ beforeEach(() => {
     data: { warnings: mockWarningsResponse, marine: mockMarineResponse },
     isLoading: false,
   });
-  useLightningMock.mockReturnValue({ data: { alert_level: 0, nowcast: { nowcast_level: 0 } } });
   usePollenMock.mockReturnValue({ data: mockPollenLow, isLoading: false });
 });
 
@@ -97,11 +91,8 @@ describe('<Index /> dashboard', () => {
     expect(screen.queryByText(/Fetching live data/i)).not.toBeInTheDocument();
   });
 
-  it('renders warnings (and no lightning card) when data is present', () => {
+  it('renders warnings when data is present', () => {
     renderPage();
-
-    // The lightning card is intentionally not rendered any more.
-    expect(screen.queryByTestId('lightning-card')).not.toBeInTheDocument();
 
     // WarningsCard renders inline (not stubbed) so we assert on its visible content
     expect(screen.getByText('Met Éireann Warnings')).toBeInTheDocument();
@@ -111,5 +102,20 @@ describe('<Index /> dashboard', () => {
     expect(screen.getByTestId('forecast-swiper')).toBeInTheDocument();
     expect(screen.getByTestId('marine-card')).toBeInTheDocument();
     expect(screen.queryByTestId('pollen-card')).not.toBeInTheDocument();
+  });
+
+  it('turns on the warning theme for an active orange official warning', () => {
+    useWarningsMock.mockReturnValue({
+      data: { warnings: [{ ...mockWarningsResponse[0], level: 'orange' }], marine: mockMarineResponse },
+      isLoading: false,
+    });
+    const { container } = renderPage();
+    expect(container.querySelector('.theme-warning')).not.toBeNull();
+  });
+
+  it('leaves the warning theme off when there are no official warnings', () => {
+    useWarningsMock.mockReturnValue({ data: { warnings: [], marine: null }, isLoading: false });
+    const { container } = renderPage();
+    expect(container.querySelector('.theme-warning')).toBeNull();
   });
 });

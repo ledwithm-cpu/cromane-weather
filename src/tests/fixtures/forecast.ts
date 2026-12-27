@@ -4,7 +4,6 @@ import type {
   TideData,
   Warning,
   MarineWarning,
-  LightningData,
 } from '@/types/forecast';
 
 export const mockWind: WindData = {
@@ -49,24 +48,4 @@ export const mockMarine: MarineWarning = {
   area: 'Southwest Coast',
   description: 'Southwest winds veering westerly will reach force 6 at times.',
   active: true,
-};
-
-export const mockLightning: LightningData = {
-  alert_level: 0,
-  strike_count: 0,
-  last_strike_time_ms: null,
-  closest_strike: null,
-  strikes: [],
-  nowcast: {
-    lpi: 0,
-    cape: 0,
-    atmospheric_alert: false,
-    nowcast_level: 0,
-    status_text: 'Atmosphere Stable',
-    eta_minutes: null,
-    nearest_cell: null,
-    storm_cell_count: 0,
-    radar_sync_ms: Date.now(),
-  },
-  checked_at: Date.now(),
 };

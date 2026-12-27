@@ -107,7 +107,7 @@ export function getSeoRoutes() {
       path: '/how-it-works',
       title: 'How It Works | Irish Beach Saunas',
       description:
-        'How Irish Beach Saunas gets its tide times, weather, lightning watch and Met Éireann warnings, and what it costs (nothing).',
+        'How Irish Beach Saunas gets its tide times, weather and Met Éireann warnings, and what it costs (nothing).',
     },
     {
       path: '/contact',

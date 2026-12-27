@@ -5,7 +5,6 @@ import AppNav from '@/components/AppNav';
 import ThemeToggle from '@/components/ThemeToggle';
 import AppFooter from '@/components/AppFooter';
 import HomeSaunaToggle from '@/components/HomeSaunaToggle';
-import LightningAlertToggle from '@/components/LightningAlertToggle';
 import WarningsCard from '@/features/weather/components/WarningsCard';
 import MarineCard from '@/features/weather/components/MarineCard';
 import ForecastSwiper from '@/features/weather/components/ForecastSwiper';
@@ -14,7 +13,7 @@ import InstallPrompt from '@/components/InstallPrompt';
 import DebugModeIndicator from '@/components/DebugModeIndicator';
 import SEOHead from '@/components/SEOHead';
 import { hasActiveWarnings } from '@/features/weather/lib/conditions';
-import { useWeather, useTides, useWarnings, useLightning, useRefreshAll } from '@/hooks/use-cromane-data';
+import { useWeather, useTides, useWarnings, useRefreshAll } from '@/hooks/use-cromane-data';
 import { useLocationFromRoute } from '@/features/location/hooks/use-location-from-route';
 import { trackBookingClick } from '@/lib/track-booking-click';
 import { LOCATIONS, Location } from '@/features/location/data/locations';
@@ -114,7 +113,6 @@ const Index = () => {
   const { data: wind, isLoading: windLoading, isError: windError } = useWeather();
   const { data: tides, isLoading: tidesLoading } = useTides();
   const { data: warningData, isLoading: warningsLoading, isError: warningsError } = useWarnings();
-  const { data: lightning } = useLightning();
   const refreshAll = useRefreshAll();
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
   const isToday = selectedDayIndex === 0;
@@ -122,9 +120,6 @@ const Index = () => {
   const warnings = warningData?.warnings ?? [];
   const marine = warningData?.marine;
   const warningActive = hasActiveWarnings(warnings);
-
-  const lightningDanger = (lightning?.alert_level ?? 0) >= 2;
-  const stormApproaching = (lightning?.nowcast?.nowcast_level ?? 0) >= 1;
 
   const isLoading = windLoading || tidesLoading || warningsLoading;
   const conditionsUnavailable = windError && !wind;
@@ -156,7 +151,7 @@ const Index = () => {
   }
 
   return (
-    <div className={`min-h-dvh transition-colors duration-700 ${warningActive || lightningDanger ? 'theme-warning' : ''}`} data-storm-approaching={stormApproaching || undefined}>
+    <div className={`min-h-dvh transition-colors duration-700 ${warningActive ? 'theme-warning' : ''}`}>
       <SEOHead
         title={seo?.title ?? DEFAULT_SEO.title}
         description={seo?.description ?? DEFAULT_SEO.description}
@@ -241,7 +236,6 @@ const Index = () => {
           {hasRouteParam && (
             <div className="flex flex-col items-center gap-2">
               <HomeSaunaToggle slug={location.id} label={location.name} />
-              <LightningAlertToggle location={location} />
               <Link
                 to="/discover"
                 className="text-xs text-muted-foreground/70 hover:text-foreground underline-offset-4 hover:underline"

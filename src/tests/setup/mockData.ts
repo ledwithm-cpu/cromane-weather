@@ -2,7 +2,6 @@ import type { Location } from '@/features/location/data/locations';
 import type {
   WindData,
   TideData,
-  LightningData,
   Warning,
   MarineWarning,
 } from '@/types/forecast';
@@ -112,63 +111,6 @@ export const mockMarineResponse: MarineWarning = {
   area: 'Southwest Coast',
   description: 'Southwest winds veering westerly will reach force 6 at times.',
   active: true,
-};
-
-// ─── Lightning: calm state (no strikes) ───
-export const mockLightningCalm: LightningData = {
-  alert_level: 0,
-  strike_count: 0,
-  last_strike_time_ms: null,
-  closest_strike: null,
-  strikes: [],
-  nowcast: {
-    lpi: 0,
-    cape: 0,
-    atmospheric_alert: false,
-    nowcast_level: 0,
-    status_text: 'Atmosphere Stable',
-    eta_minutes: null,
-    nearest_cell: null,
-    storm_cell_count: 0,
-    radar_sync_ms: FIXED_NOW_MS,
-  },
-  checked_at: FIXED_NOW_MS,
-};
-
-// ─── Lightning: active strikes (extreme state) ───
-export const mockLightningWithStrikes: LightningData = {
-  alert_level: 3, // <=5 km
-  strike_count: 4,
-  last_strike_time_ms: FIXED_NOW_MS - 30_000,
-  closest_strike: {
-    distance_km: 2.1,
-    bearing_compass: 'SW',
-    bearing_deg: 225,
-  },
-  strikes: [
-    { distance_km: 2.1, bearing_compass: 'SW', time_ms: FIXED_NOW_MS - 30_000 },
-    { distance_km: 4.8, bearing_compass: 'W', time_ms: FIXED_NOW_MS - 90_000 },
-    { distance_km: 7.3, bearing_compass: 'WNW', time_ms: FIXED_NOW_MS - 180_000 },
-    { distance_km: 12.6, bearing_compass: 'NW', time_ms: FIXED_NOW_MS - 360_000 },
-  ],
-  nowcast: {
-    lpi: 4.2,
-    cape: 1850,
-    atmospheric_alert: true,
-    nowcast_level: 1,
-    status_text: 'Storm Cell Detected: Approaching from SW. Estimated arrival: 12 minutes.',
-    eta_minutes: 12,
-    nearest_cell: {
-      direction: 'SW',
-      distance_km: 8,
-      intensity_mm: 9.4,
-      eta_minutes: 12,
-      approaching: true,
-    },
-    storm_cell_count: 2,
-    radar_sync_ms: FIXED_NOW_MS,
-  },
-  checked_at: FIXED_NOW_MS,
 };
 
 // ─── Pollen ───
